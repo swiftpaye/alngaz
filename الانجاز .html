@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="نظام إنجاز متكامل مع تقنيات الحفظ العلمية والذكاء الاصطناعي">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>الإنجاز | نظام الإنتاجية المتكامل</title>
+    
+    <style>
+        :root {
+            --primary: #ff3b30;
+            --secondary: #007aff;
+            --accent: #34c759;
+            --warning: #ff9500;
+            --bg: #000000;
+            --surface: #1c1c1e;
+            --elevated: #2c2c2e;
+            --text: #ffffff;
+            --text-secondary: #8e8e93;
+            --border: #38383a;
+            --success: #30d158;
+            --gradient-1: linear-gradient(135deg, #ff3b30 0%, #ff6b35 100%);
+            --gradient-2: linear-gradient(135deg, #007aff 0%, #5856d6 100%);
+            --shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Optimization: GPU Acceleration */
+        .gpu { transform: translateZ(0); will-change: transform; }
+
+        /* Logo & Header */
+        .brand {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            border: 3px solid white;
+            border-radius: 50%;
+            border-right-color: transparent;
+            transform: rotate(-45deg);
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            width: 20%;
+            height: 20%;
+            background: white;
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .brand-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 15px 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-tabs::-webkit-scrollbar { display: none; }
+
+        .nav-tab {
+            padding: 10px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover { background: var(--primary); border-color: var(--primary); }
+
+        /* Input System */
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.1);
+        }
+
+        textarea.input-field {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.3);
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 59, 48, 0.4); }
+        .btn-primary:active { transform: scale(0.98); }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Strategy Grid */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .strategy-card {
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .strategy-card:hover { background: var(--surface); transform: translateY(-2px); }
+        .strategy-card.active { border-color: var(--primary); }
+        .strategy-card.active::before { opacity: 1; }
+
+        .strategy-name {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .strategy-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Timer Section */
+        .timer-display {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .timer-circle {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .timer-bg {
+            fill: none;
+            stroke: var(--elevated);
+            stroke-width: 8;
+        }
+
+        .timer-progress {
+            fill: none;
+            stroke: url(#timerGradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .timer-text {
+            font-size: 56px;
+            font-weight: 300;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -2px;
+            z-index: 10;
+        }
+
+        .timer-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Task List */
+        .task-list { margin-top: 16px; }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .task-item:hover { border-color: var(--secondary); }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .task-checkbox:hover { border-color: var(--accent); }
+        .task-checkbox.checked {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .task-content { flex: 1; }
+        .task-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+        .task-title.completed { text-decoration: line-through; opacity: 0.5; }
+        
+        .task-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .task-delete {
+            color: var(--primary);
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .task-item:hover .task-delete { opacity: 1; }
+
+        /* AI Summary Section */
+        .ai-section {
+            background: linear-gradient(135deg, rgba(0,122,255,0.1) 0%, rgba(88,86,214,0.1) 100%);
+            border: 1px solid rgba(0,122,255,0.3);
+        }
+
+        .ai-output {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.8;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tag.important { background: rgba(255,59,48,0.2); color: #ff453a; border-color: rgba(255,59,48,0.3); }
+        .tag.review { background: rgba(0,122,255,0.2); color: #0a84ff; border-color: rgba(0,122,255,0.3); }
+
+        /* Block Screen */
+        .block-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .block-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .block-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .block-text {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .block-timer {
+            font-size: 48px;
+            font-weight: 300;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            color: var(--text);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .modal-text {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            flex: 1;
+            padding: 14px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            flex: 1;
+            padding: 14px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Stats Bar */
+        .stats-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            flex: 1;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Section visibility */
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.3s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--elevated);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            transition: width 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .timer-circle { width: 220px; height: 220px; }
+            .timer-text { font-size: 48px; }
+            .strategy-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Loading optimization */
+        .skeleton {
+            background: linear-gradient(90deg, var(--elevated) 25%, var(--surface) 50%, var(--elevated) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- SVG Definitions -->
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#ff3b30;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#ff6b35;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Brand Header -->
+    <div class="brand">
+        <div class="logo"></div>
+        <div class="brand-text">
+            <h1>الإنجاز</h1>
+            <p>نظام الإنتاجية المتكامل</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showSection('focus')">التقسيم الزمني</button>
+        <button class="nav-tab" onclick="showSection('tasks')">المهام والأهداف</button>
+        <button class="nav-tab" onclick="showSection('ai')">الذكاء الاصطناعي</button>
+        <button class="nav-tab" onclick="showSection('review')">المراجعة العلمية</button>
+    </div>
+
+    <div class="container">
+
+        <!-- Focus Section (التقسيم الزمني) -->
+        <div id="focus" class="section active">
+            
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-number" id="todayHours">0</span>
+                    <span class="stat-label">ساعات اليوم</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="sessionCount">0</span>
+                    <span class="stat-label">جلسات</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number" id="currentStreak">0</span>
+                    <span class="stat-label">أيام متتالية</span>
+                </div>
+            </div>
+
+            <!-- Strategy Selection -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">اختر استراتيجية العمل</h3>
+                </div>
+                <div class="strategy-grid">
+                    <div class="strategy-card active" onclick="selectStrategy('deep', this)">
+                        <div class="strategy-name">التركيز العميق</div>
+                        <div class="strategy-desc">90 دقيقة عمل متواصل بدون مقاطعة</div>
+                    </div>
+                    <div class="strategy-card" onclick="selectStrategy('intervals', this)">
+                        <div class="strategy-name">التقسيم الذهبي</div>
+                        <div class="strategy-desc">52 دقيقة عمل / 17 دقيقة راحة</div>
+                    </div>
+                    <div class="strategy-card" onclick="selectStrategy('sprint', this)">
+                        <div class="strategy-name">السبرنت السريع</div>
+                        <div class="strategy-desc">25 دقيقة تركيز مكثف</div>
+                    </div>
+                    <div class="strategy-card" onclick="selectStrategy('flow', this)">
+                        <div class="strategy-name">تدفق العمل</div>
+                        <div class="strategy-desc">عمل حتى إشعار آخر مع breaks طبيعية</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Input -->
+            <div class="card">
+                <div class="input-group">
+                    <label class="input-label">الهدف الرئيسي</label>
+                    <input type="text" class="input-field" id="mainTask" placeholder="ماذا ستنجز في هذه الجلسة؟">
+                </div>
+                
+                <div class="input-group" id="subtasksGroup">
+                    <label class="input-label">خطوات تنفيذية (اختياري)</label>
+                    <div id="subtasksList"></div>
+                    <input type="text" class="input-field" id="subtaskInput" placeholder="أضف خطوة + Enter" style="margin-top:8px;" onkeypress="addSubtask(event)">
+                </div>
+
+                <button class="btn btn-primary" onclick="startFocus()">بدء الجلسة الإنتاجية</button>
+            </div>
+        </div>
+
+        <!-- Tasks Section -->
+        <div id="tasks" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">مهام اليوم</h3>
+                    <button class="btn-icon" onclick="showAddTask()">+</button>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="taskProgress" style="width: 0%"></div>
+                </div>
+                <div class="task-list" id="taskList">
+                    <div class="empty-state">لا توجد مهام حالية. أضف مهمة جديدة.</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom:16px;">أهداف الأسبوع</h3>
+                <div id="weeklyGoals"></div>
+            </div>
+        </div>
+
+        <!-- AI Section -->
+        <div id="ai" class="section">
+            <div class="card ai-section">
+                <div class="card-header">
+                    <h3 class="card-title">ملخص المحتوى الذكي</h3>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">النص أو الدرس المراد تلخيصه</label>
+                    <textarea class="input-field" id="aiInput" placeholder="ألصق النص الطويل هنا... سيقوم النظام باستخراج الأفكار الرئيسية وتحويلها إلى نقاط قابلة للمراجعة"></textarea>
+                </div>
+                <div style="display:flex; gap:8px; margin-bottom:12px;">
+                    <button class="btn btn-secondary" onclick="summarizeText()" style="flex:1;">تلخيص ذكي</button>
+                    <button class="btn btn-primary" onclick="generateFlashcards()" style="flex:1;">تحويل لبطاقات</button>
+                </div>
+                
+                <div id="aiOutputContainer" style="display:none;">
+                    <div class="input-group">
+                        <label class="input-label">الملخص التنفيذي</label>
+                        <div class="ai-output" id="aiOutput"></div>
+                    </div>
+                    <div id="aiTags"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom:16px;">استراتيجيات الحفظ</h3>
+                <div class="strategy-grid">
+                    <div class="strategy-card" onclick="showTechnique('feynman')">
+                        <div class="strategy-name">تقنية فاينمان</div>
+                        <div class="strategy-desc">شرح المفهوم ببساطة كأنك تعلم طفلاً</div>
+                    </div>
+                    <div class="strategy-card" onclick="showTechnique('active')">
+                        <div class="strategy-name">الاسترجاع النشط</div>
+                        <div class="strategy-desc">اختبر نفسك بدلاً من إعادة القراءة</div>
+                    </div>
+                    <div class="strategy-card" onclick="showTechnique('spaced')">
+                        <div class="strategy-name">التكرار المتباعد</div>
+                        <div class="strategy-desc">مراجعة المعلومات على فترات متزايدة</div>
+                    </div>
+                    <div class="strategy-card" onclick="showTechnique('cornell')">
+                        <div class="strategy-name">طريقة كورنيل</div>
+                        <div class="strategy-desc">تقسيم الصفحة لملاحظات وأسئلة وملخص</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Section -->
+        <div id="review" class="section">
+            <div class="card">
+                <h3 class="card-title" style="margin-bottom:16px;">نظام المراجعة الذكي</h3>
+                <div id="reviewList"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Timer Overlay -->
+    <div class="block-overlay" id="timerOverlay">
+        <div class="block-icon">II</div>
+        <h2 class="block-title">جلسة إنجاز نشطة</h2>
+        <p class="block-text">لا يمكنك مغادرة التطبيق حتى تنهي ما بدأت. التركيز هو مفتاح النجاح.</p>
+        
+        <div class="timer-circle" style="margin: 40px auto;">
+            <svg class="timer-svg" viewBox="0 0 250 250">
+                <circle class="timer-bg" cx="125" cy="125" r="120"/>
+                <circle class="timer-progress" id="progressCircle" cx="125" cy="125" r="120" 
+                        stroke-dasharray="754" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-text" id="timerDisplay">90:00</div>
+        </div>
+        
+        <div class="timer-label" id="timerTask">إنهاء المشروع</div>
+        
+        <div style="display:flex; gap:16px; margin-top:40px;">
+            <button class="btn-icon" onclick="togglePause()" style="width:60px;height:60px;font-size:24px;" id="pauseBtn">II</button>
+            <button class="btn-icon" onclick="confirmStop()" style="width:60px;height:60px;font-size:24px;color:var(--primary);border-color:var(--primary);">×</button>
+        </div>
+    </div>
+
+    <!-- Stop Confirmation Modal -->
+    <div class="modal" id="stopModal">
+        <div class="modal-content">
+            <h3 class="modal-title">إيقاف الجلسة؟</h3>
+            <p class="modal-text">
+                إيقاف الجلسة الآن يعني فقدان التركيز والإنجاز. هذه الخطوة لا يمكن التراجع عنها وستفقد إحصائيات هذه الجلسة.
+            </p>
+            <div class="modal-actions">
+                <button class="btn-outline" onclick="closeModal()">متابعة العمل</button>
+                <button class="btn-danger" onclick="abortSession()">إيقاف وفقدان الإنجاز</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technique Modal -->
+    <div class="modal" id="techniqueModal">
+        <div class="modal-content" style="max-width:500px; max-height:80vh; overflow-y:auto;">
+            <h3 class="modal-title" id="techTitle">التقنية</h3>
+            <div id="techContent" style="color:var(--text-secondary); line-height:1.8; margin:16px 0;"></div>
+            <button class="btn btn-primary" onclick="closeTechnique()" style="margin-top:16px;">فهمت</button>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        const state = {
+            currentStrategy: 'deep',
+            timeLeft: 90 * 60,
+            totalTime: 90 * 60,
+            isRunning: false,
+            isPaused: false,
+            timer: null,
+            tasks: JSON.parse(localStorage.getItem('tasks') || '[]'),
+            sessions: JSON.parse(localStorage.getItem('sessions') || '[]'),
+            subtasks: []
+        };
+
+        const strategies = {
+            deep: { name: 'التركيز العميق', time: 90, break: 20 },
+            intervals: { name: 'التقسيم الذهبي', time: 52, break: 17 },
+            sprint: { name: 'السبرنت السريع', time: 25, break: 5 },
+            flow: { name: 'تدفق العمل', time: 120, break: 0 }
+        };
+
+        const techniques = {
+            feynman: {
+                title: 'تقنية فاينمان للتعلم',
+                content: `
+                    <strong>الخطوات:</strong><br>
+                    1. اختر مفهماً واكتبه في ورقة<br>
+                    2. اشرحه بكلماتك كأنك تعلم طفلاً (بسيط جداً)<br>
+                    3. ابدأ بالشرح شفهياً وانتبه للثغرات<br>
+                    4. ارجع للمصادر عندما تتعثر<br>
+                    5. بسط المصطلحات المعقدة<br><br>
+                    <strong>السر:</strong> إذا لم تستطع التبسيط، فأنت لم تفهم جيداً.
+                `
+            },
+            active: {
+                title: 'الاسترجاع النشط',
+                content: `
+                    <strong>بدلاً من إعادة القراءة:</strong><br>
+                    1. اقرأ المقطع مرة واحدة فقط<br>
+                    2. أغلق الكتاب أو الصفحة<br>
+                    3. اكتب كل ما تتذكره<br>
+                    4. افحص ما نسيته<br>
+                    5. ركز على النقاط الضعيفة<br><br>
+                    <strong>الفائدة:</strong> يقوي الذاكرة بمعدل 50% أكثر من إعادة القراءة.
+                `
+            },
+            spaced: {
+                title: 'التكرار المتباعد',
+                content: `
+                    <strong>جدول المراجعات المثالي:</strong><br>
+                    • المراجعة 1: بعد 1 يوم<br>
+                    • المراجعة 2: بعد 3 أيام<br>
+                    • المراجعة 3: بعد أسبوع<br>
+                    • المراجعة 4: بعد أسبوعين<br>
+                    • المراجعة 5: بعد شهر<br><br>
+                    استخدم هذه الصفحة لتسجيل مواعيد المراجعة.
+                `
+            },
+            cornell: {
+                title: 'طريقة كورنيل للملاحظات',
+                content: `
+                    <strong>قسم الصفحة إلى:</strong><br>
+                    • العمود الأيمن (الكبير): الملاحظات الرئيسية<br>
+                    • العمود الأيسر (الضيق): الكلمات المفتاحية والأسئلة<br>
+                    • الأسفل (5 سم): الملخص التنفيذي<br><br>
+                    <strong>للمراجعة:</strong> غطِ العمود الأيمن وحاول الإجابة على أسئلة العمود الأيسر.
+                `
+            }
+        };
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (sectionId === 'tasks') renderTasks();
+            if (sectionId === 'review') renderReviews();
+        }
+
+        // Strategy Selection
+        function selectStrategy(strategy, element) {
+            state.currentStrategy = strategy;
+            document.querySelectorAll('.strategy-card').forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+            
+            const config = strategies[strategy];
+            state.totalTime = config.time * 60;
+            state.timeLeft = state.totalTime;
+        }
+
+        // Subtasks
+        function addSubtask(e) {
+            if (e.key === 'Enter') {
+                const input = document.getElementById('subtaskInput');
+                const text = input.value.trim();
+                if (text) {
+                    state.subtasks.push({ text, done: false });
+                    renderSubtasks();
+                    input.value = '';
+                }
+            }
+        }
+
+        function renderSubtasks() {
+            const container = document.getElementById('subtasksList');
+            container.innerHTML = state.subtasks.map((st, i) => `
+                <div class="task-item" style="padding:12px; margin-bottom:6px;">
+                    <div class="task-checkbox ${st.done ? 'checked' : ''}" onclick="toggleSubtask(${i})">
+                        ${st.done ? '✓' : ''}
+                    </div>
+                    <div class="task-content">
+                        <div class="task-title ${st.done ? 'completed' : ''}">${st.text}</div>
+                    </div>
+                    <span class="task-delete" onclick="removeSubtask(${i})">×</span>
+                </div>
+            `).join('');
+        }
+
+        function toggleSubtask(i) {
+            state.subtasks[i].done = !state.subtasks[i].done;
+            renderSubtasks();
+        }
+
+        function removeSubtask(i) {
+            state.subtasks.splice(i, 1);
+            renderSubtasks();
+        }
+
+        // Timer Functions
+        function startFocus() {
+            const task = document.getElementById('mainTask').value.trim();
+            if (!task) {
+                alert('حدد الهدف أولاً');
+                return;
+            }
+
+            state.currentTask = task;
+            state.isRunning = true;
+            state.isPaused = false;
+            
+            document.getElementById('timerOverlay').style.display = 'flex';
+            document.getElementById('timerTask').textContent = task;
+            
+            updateTimer();
+            state.timer = setInterval(tick, 1000);
+            
+            // Prevent sleep
+            if ('wakeLock' in navigator) {
+                navigator.wakeLock.request('screen').catch(() => {});
+            }
+        }
+
+        function tick() {
+            if (!state.isPaused) {
+                state.timeLeft--;
+                updateTimer();
+                
+                if (state.timeLeft <= 0) {
+                    completeSession();
+                }
+            }
+        }
+
+        function updateTimer() {
+            const mins = Math.floor(state.timeLeft / 60);
+            const secs = state.timeLeft % 60;
+            const display = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            document.getElementById('timerDisplay').textContent = display;
+            document.title = `${display} - الإنجاز`;
+            
+            // Update circle
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 120;
+            const offset = circumference - (state.timeLeft / state.totalTime) * circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+
+        function togglePause() {
+            state.isPaused = !state.isPaused;
+            document.getElementById('pauseBtn').textContent = state.isPaused ? '▶' : 'II';
+        }
+
+        function confirmStop() {
+            document.getElementById('stopModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('stopModal').style.display = 'none';
+        }
+
+        function abortSession() {
+            clearInterval(state.timer);
+            state.isRunning = false;
+            closeModal();
+            document.getElementById('timerOverlay').style.display = 'none';
+            document.title = 'الإنجاز | نظام الإنتاجية المتكامل';
+            
+            // Penalty: reset stats
+            updateStats(true);
+        }
+
+        function completeSession() {
+            clearInterval(state.timer);
+            
+            const duration = Math.floor((state.totalTime - state.timeLeft) / 60);
+            const session = {
+                task: state.currentTask,
+                duration: duration,
+                strategy: strategies[state.currentStrategy].name,
+                date: new Date().toISOString(),
+                subtasks: state.subtasks.filter(s => s.done).length
+            };
+            
+            state.sessions.unshift(session);
+            localStorage.setItem('sessions', JSON.stringify(state.sessions));
+            
+            // Success notification
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('تم الإنجاز!', {
+                    body: `أكملت ${duration} دقيقة من العمل المتواصل`
+                });
+            }
+            
+            alert(`أحسنت! أكملت ${duration} دقيقة من العمل المكثف.`);
+            location.reload();
+        }
+
+        // AI Summary Simulation
+        function summarizeText() {
+            const text = document.getElementById('aiInput').value.trim();
+            if (!text) return;
+            
+            const output = document.getElementById('aiOutput');
+            const container = document.getElementById('aiOutputContainer');
+            const tags = document.getElementById('aiTags');
+            
+            container.style.display = 'block';
+            output.innerHTML = '<div class="skeleton" style="height:20px; margin-bottom:8px;"></div>'.repeat(4);
+            
+            setTimeout(() => {
+                // Smart extraction algorithm
+                const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+                const keyPoints = sentences
+                    .filter(s => s.length > 20 && s.length < 150)
+                    .slice(0, 5)
+                    .map(s => `• ${s.trim()}`)
+                    .join('<br>');
+                
+                const summary = `
+<strong>الأفكار الرئيسية:</strong><br>
+${keyPoints}<br><br>
+<strong>الخلاصة:</strong> ${text.slice(0, 100)}...<br><br>
+<strong>الكلمات المفتاحية:</strong> استخراج، تحليل، فهم، تطبيق
+                `;
+                
+                output.innerHTML = summary;
+                
+                tags.innerHTML = `
+                    <span class="tag important">مهم</span>
+                    <span class="tag review">للمراجعة</span>
+                    <span class="tag">ملخص</span>
+                `;
+                
+                // Save to review list
+                saveForReview(text.slice(0, 50) + '...', summary);
+            }, 1500);
+        }
+
+        function generateFlashcards() {
+            const text = document.getElementById('aiInput').value.trim();
+            if (!text) return;
+            
+            const lines = text.split('\n').filter(l => l.trim());
+            const cards = lines.slice(0, 5).map((line, i) => {
+                const q = line.split('؟')[0] + '؟' || `ما هو المقصود بـ: ${line.slice(0, 30)}...`;
+                const a = line.length > 50 ? line.slice(0, 50) + '...' : line;
+                return { q, a };
+            });
+            
+            let html = '<strong>بطاقات المراجعة:</strong><br><br>';
+            cards.forEach((card, i) => {
+                html += `<div style="background:var(--elevated); padding:12px; border-radius:8px; margin-bottom:8px;">
+                    <div style="color:var(--primary); font-weight:700; margin-bottom:4px;">Q${i+1}: ${card.q}</div>
+                    <div style="font-size:13px;">${card.a}</div>
+                </div>`;
+            });
+            
+            document.getElementById('aiOutputContainer').style.display = 'block';
+            document.getElementById('aiOutput').innerHTML = html;
+        }
+
+        function saveForReview(title, content) {
+            const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+            reviews.push({
+                title,
+                content,
+                date: new Date().toISOString(),
+                nextReview: new Date(Date.now() + 24*60*60*1000).toISOString()
+            });
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+        }
+
+        // Task Management
+        function renderTasks() {
+            const list = document.getElementById('taskList');
+            if (state.tasks.length === 0) {
+                list.innerHTML = '<div class="empty-state">لا توجد مهام. أضف مهمة جديدة.</div>';
+                return;
+            }
+            
+            const completed = state.tasks.filter(t => t.done).length;
+            const progress = (completed / state.tasks.length) * 100;
+            document.getElementById('taskProgress').style.width = progress + '%';
+            
+            list.innerHTML = state.tasks.map((task, i) => `
+                <div class="task-item">
+                    <div class="task-checkbox ${task.done ? 'checked' : ''}" onclick="toggleTask(${i})">
+                        ${task.done ? '✓' : ''}
+                    </div>
+                    <div class="task-content">
+                        <div class="task-title ${task.done ? 'completed' : ''}">${task.title}</div>
+                        <div class="task-meta">${task.date || ''}</div>
+                    </div>
+                    <span class="task-delete" onclick="deleteTask(${i})">×</span>
+                </div>
+            `).join('');
+        }
+
+        function showAddTask() {
+            const title = prompt('اسم المهمة:');
+            if (title) {
+                state.tasks.push({
+                    title,
+                    done: false,
+                    date: new Date().toLocaleDateString('ar-SA')
+                });
+                localStorage.setItem('tasks', JSON.stringify(state.tasks));
+                renderTasks();
+            }
+        }
+
+        function toggleTask(i) {
+            state.tasks[i].done = !state.tasks[i].done;
+            localStorage.setItem('tasks', JSON.stringify(state.tasks));
+            renderTasks();
+        }
+
+        function deleteTask(i) {
+            state.tasks.splice(i, 1);
+            localStorage.setItem('tasks', JSON.stringify(state.tasks));
+            renderTasks();
+        }
+
+        // Review System
+        function renderReviews() {
+            const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+            const container = document.getElementById('reviewList');
+            
+            if (reviews.length === 0) {
+                container.innerHTML = '<div class="empty-state">لا توجد مواد للمراجعة. استخدم قسم الذكاء الاصطناعي لإنشاء ملخصات.</div>';
+                return;
+            }
+            
+            container.innerHTML = reviews.map((r, i) => {
+                const date = new Date(r.nextReview);
+                const isDue = date <= new Date();
+                return `
+                <div class="card" style="margin-bottom:12px; border-left:4px solid ${isDue ? 'var(--accent)' : 'var(--border)'};">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <strong>${r.title}</strong>
+                        <span style="font-size:12px; color:${isDue ? 'var(--accent)' : 'var(--text-secondary)'}">
+                            ${isDue ? 'جاهز للمراجعة' : date.toLocaleDateString('ar-SA')}
+                        </span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding:8px 16px; font-size:13px;" onclick="reviewItem(${i})">
+                        عرض الملخص
+                    </button>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function reviewItem(i) {
+            const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+            const r = reviews[i];
+            alert(r.content.replace(/<br>/g, '\n'));
+            
+            // Update next review (spaced repetition)
+            const intervals = [1, 3, 7, 14, 30];
+            const currentInterval = r.intervalIndex || 0;
+            const nextInterval = intervals[Math.min(currentInterval, intervals.length - 1)];
+            
+            r.nextReview = new Date(Date.now() + nextInterval * 24 * 60 * 60 * 1000).toISOString();
+            r.intervalIndex = currentInterval + 1;
+            
+            localStorage.setItem('reviews', JSON.stringify(reviews));
+            renderReviews();
+        }
+
+        // Technique Modal
+        function showTechnique(tech) {
+            const data = techniques[tech];
+            document.getElementById('techTitle').textContent = data.title;
+            document.getElementById('techContent').innerHTML = data.content;
+            document.getElementById('techniqueModal').style.display = 'flex';
+        }
+
+        function closeTechnique() {
+            document.getElementById('techniqueModal').style.display = 'none';
+        }
+
+        // Stats
+        function updateStats(reset = false) {
+            if (reset) {
+                localStorage.removeItem('todayHours');
+                return;
+            }
+            
+            const today = new Date().toDateString();
+            const saved = localStorage.getItem('lastDate');
+            
+            if (saved !== today) {
+                localStorage.setItem('lastDate', today);
+                localStorage.setItem('todayHours', '0');
+            }
+            
+            const hours = parseFloat(localStorage.getItem('todayHours') || '0');
+            document.getElementById('todayHours').textContent = hours.toFixed(1);
+            document.getElementById('sessionCount').textContent = state.sessions.filter(s => 
+                new Date(s.date).toDateString() === today
+            ).length;
+        }
+
+        // Block navigation
+        window.onbeforeunload = function() {
+            if (state.isRunning) {
+                return "هناك جلسة نشطة. هل تريد المغادرة؟";
+            }
+        };
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && state.isRunning) {
+                // Optional: show warning
+            }
+        });
+
+        // Initialize
+        updateStats();
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>
